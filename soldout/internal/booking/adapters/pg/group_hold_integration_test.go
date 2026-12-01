@@ -42,8 +42,10 @@ func TestConcurrentGroupHolds(t *testing.T) {
 		return out
 	}
 	store := bookingpg.New(pool)
+	firstRow := row(1)
+	firstRow[0].ID, firstRow[1].ID = firstRow[1].ID, firstRow[0].ID
 	svc := app.New(store, groupCatalog{fakeCatalog{event, venue}, map[uuid.UUID][]catalogapi.SeatPosition{
-		sector: row(1), contestedSector: row(101),
+		sector: firstRow, contestedSector: row(101),
 	}}, fakeQueue{}, fakePayment{}, fakeTickets{}, app.Options{TicketPriceMinor: 100}, slog.Default())
 	input := func(s, user uuid.UUID, key string) api.CreateGroupHoldInput {
 		return api.CreateGroupHoldInput{EventID: event, SectorID: s, UserID: user, Count: 4, AdmissionToken: "ok", IdempotencyKey: key}
@@ -86,7 +88,7 @@ func TestConcurrentGroupHolds(t *testing.T) {
 		require.Equal(t, 1, created)
 		require.Len(t, group.Seats, 4)
 		for i, seat := range group.Seats {
-			require.Equal(t, int64(i+1), seat.SeatID)
+			require.Equal(t, firstRow[i].ID, seat.SeatID)
 		}
 		changed := in
 		changed.Count--

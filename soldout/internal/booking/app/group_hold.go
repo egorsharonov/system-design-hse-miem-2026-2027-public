@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -121,11 +120,8 @@ func (s *Service) writeGroup(ctx context.Context, tx Tx, in api.CreateGroupHoldI
 	for i, seat := range block {
 		seatIDs[i] = seat.ID
 	}
-	slices.Sort(seatIDs)
-	for _, id := range seatIDs {
-		if err := tx.LockSeat(ctx, in.EventID, id); err != nil {
-			return api.GroupHold{}, err
-		}
+	if err := tx.LockGroupSeats(ctx, in.EventID, seatIDs); err != nil {
+		return api.GroupHold{}, err
 	}
 	// PostgreSQL хранит микросекунды. Повтор возвращает тот же expires_at, что и первый ответ.
 	now := s.now().UTC().Truncate(time.Microsecond)
@@ -135,15 +131,11 @@ func (s *Service) writeGroup(ctx context.Context, tx Tx, in api.CreateGroupHoldI
 		Row: block[0].RowNo, FirstSeat: block[0].SeatNo, ExpiresAt: now.Add(ttl),
 		Seats: make([]api.GroupHoldSeat, len(block)),
 	}
+	for i, seat := range block {
+		group.Seats[i] = api.GroupHoldSeat{HoldID: uuid.New(), SeatID: seat.ID}
+	}
 	if err := tx.InsertGroup(ctx, group, in.IdempotencyKey); err != nil {
 		return api.GroupHold{}, err
 	}
-	for i, seat := range block {
-		hold := domain.NewHold(in.EventID, seat.ID, in.UserID, now, ttl)
-		if err := tx.InsertGroupHold(ctx, group.ID, i+1, hold); err != nil {
-			return api.GroupHold{}, err
-		}
-		group.Seats[i] = api.GroupHoldSeat{HoldID: hold.ID, SeatID: seat.ID}
-	}
-	return group, nil
+	return group, tx.InsertGroupHolds(ctx, group, now)
 }

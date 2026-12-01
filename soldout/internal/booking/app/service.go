@@ -27,10 +27,11 @@ type Tx interface {
 	LockUser(ctx context.Context, eventID, userID uuid.UUID) error
 	LockSeat(ctx context.Context, eventID uuid.UUID, seatID int64) error
 	LockGroupSector(ctx context.Context, eventID, sectorID uuid.UUID) error
+	LockGroupSeats(ctx context.Context, eventID uuid.UUID, seatIDs []int64) error
 	FindGroup(ctx context.Context, eventID, userID uuid.UUID, key string) (api.GroupHold, error)
 	GroupTakenSeats(ctx context.Context, eventID uuid.UUID, seatIDs []int64) (map[int64]struct{}, error)
 	InsertGroup(ctx context.Context, group api.GroupHold, key string) error
-	InsertGroupHold(ctx context.Context, groupID uuid.UUID, position int, h domain.Hold) error
+	InsertGroupHolds(ctx context.Context, group api.GroupHold, createdAt time.Time) error
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)
 	SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
 	InsertHold(ctx context.Context, h domain.Hold) error

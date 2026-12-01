@@ -4,11 +4,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/nikolaysavelev/soldout/internal/booking/api"
-	"github.com/nikolaysavelev/soldout/internal/booking/domain"
 	"github.com/nikolaysavelev/soldout/internal/platform/db"
 )
 
@@ -28,6 +28,17 @@ func (q *queries) LockGroupSector(ctx context.Context, eventID, sectorID uuid.UU
 		SELECT pg_advisory_xact_lock(hashtextextended($1::text || '/' || $2::text, 1))`, eventID, sectorID)
 	if err != nil {
 		return fmt.Errorf("booking/pg: lock group sector: %w", err)
+	}
+	return nil
+}
+
+func (q *queries) LockGroupSeats(ctx context.Context, eventID uuid.UUID, seatIDs []int64) error {
+	// PostgreSQL 17 вычисляет вызов из SELECT после сортировки по seat_id.
+	_, err := q.db.Exec(ctx, `/* booking.lock_group_seats */
+		SELECT pg_advisory_xact_lock(hashtext($1::text), seat_id::int)
+		FROM unnest($2::bigint[]) AS s(seat_id) ORDER BY seat_id`, eventID, seatIDs)
+	if err != nil {
+		return fmt.Errorf("booking/pg: lock group seats: %w", err)
 	}
 	return nil
 }
@@ -112,16 +123,22 @@ func (q *queries) InsertGroup(ctx context.Context, group api.GroupHold, key stri
 	return nil
 }
 
-func (q *queries) InsertGroupHold(ctx context.Context, groupID uuid.UUID, position int, h domain.Hold) error {
-	_, err := q.db.Exec(ctx, `/* booking.insert_group_hold */
+func (q *queries) InsertGroupHolds(ctx context.Context, group api.GroupHold, createdAt time.Time) error {
+	holdIDs := make([]uuid.UUID, len(group.Seats))
+	seatIDs := make([]int64, len(group.Seats))
+	for i, seat := range group.Seats {
+		holdIDs[i], seatIDs[i] = seat.HoldID, seat.SeatID
+	}
+	_, err := q.db.Exec(ctx, `/* booking.insert_group_holds */
 		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, group_id, group_position)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-		h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt, groupID, position)
+		SELECT id, $3, seat_id, $4, 'active', $5, $6, $7, position::smallint
+		FROM unnest($1::uuid[], $2::bigint[]) WITH ORDINALITY AS m(id, seat_id, position)`,
+		holdIDs, seatIDs, group.EventID, group.UserID, group.ExpiresAt, createdAt, group.ID)
 	if db.IsUniqueViolation(err, "uniq_active_hold") || db.IsUniqueViolation(err, "holds_taken_uidx") {
 		return api.ErrSeatHeld
 	}
 	if err != nil {
-		return fmt.Errorf("booking/pg: insert group hold: %w", err)
+		return fmt.Errorf("booking/pg: insert group holds: %w", err)
 	}
 	return nil
 }
