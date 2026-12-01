@@ -1,0 +1,22 @@
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on holds  (cost=0.00..758.50 rows=25900 width=8) (actual time=0.009..3.401 rows=25900 loops=1)
+   Filter: ((status = ANY ('{active,confirmed}'::text[])) AND (event_id = '10000000-0000-4000-8000-000000000002'::uuid))
+   Buffers: shared hit=370
+ Planning:
+   Buffers: shared hit=222
+ Planning Time: 0.958 ms
+ Execution Time: 3.953 ms
+(7 rows)
+
+                                                            QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using holds_taken_uidx on holds  (cost=0.29..368.39 rows=274 width=8) (actual time=0.030..0.073 rows=300 loops=1)
+   Index Cond: ((event_id = '10000000-0000-4000-8000-000000000002'::uuid) AND (seat_id >= 85001) AND (seat_id <= 86000))
+   Heap Fetches: 300
+   Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=12
+ Planning Time: 0.097 ms
+ Execution Time: 0.092 ms
+(8 rows)

@@ -1,0 +1,125 @@
+make pg-reset >/dev/null 2>&1 || true
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml --profile load run --rm --no-deps -e STORM_RATE=200 -e STORM_VUS=200 k6 run -o experimental-prometheus-rw --summary-export=/results/storm-v3-fix1.json /scripts/storm.js
+ Container sysdis-hw1-k6-run-687a390b95e3 Creating
+ Container sysdis-hw1-k6-run-687a390b95e3 Created
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: /scripts/storm.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 50s max duration (incl. graceful stop):
+              * storm: 200.00 iterations/s for 20s (maxVUs: 200, gracefulStop: 30s)
+
+
+running (01.0s), 002/200 VUs, 194 complete and 0 interrupted iterations
+storm   [   5% ] 002/200 VUs  01.0s/20s  200.00 iters/s
+
+running (02.0s), 002/200 VUs, 394 complete and 0 interrupted iterations
+storm   [  10% ] 002/200 VUs  02.0s/20s  200.00 iters/s
+
+running (03.0s), 002/200 VUs, 594 complete and 0 interrupted iterations
+storm   [  15% ] 002/200 VUs  03.0s/20s  200.00 iters/s
+
+running (04.0s), 001/200 VUs, 795 complete and 0 interrupted iterations
+storm   [  20% ] 001/200 VUs  04.0s/20s  200.00 iters/s
+
+running (05.0s), 000/200 VUs, 996 complete and 0 interrupted iterations
+storm   [  25% ] 000/200 VUs  05.0s/20s  200.00 iters/s
+
+running (06.0s), 001/200 VUs, 1195 complete and 0 interrupted iterations
+storm   [  30% ] 001/200 VUs  06.0s/20s  200.00 iters/s
+
+running (07.0s), 001/200 VUs, 1395 complete and 0 interrupted iterations
+storm   [  35% ] 001/200 VUs  07.0s/20s  200.00 iters/s
+
+running (08.8s), 002/200 VUs, 1594 complete and 0 interrupted iterations
+storm   [  40% ] 002/200 VUs  08.0s/20s  200.00 iters/s
+
+running (09.8s), 001/200 VUs, 1795 complete and 0 interrupted iterations
+storm   [  45% ] 001/200 VUs  09.0s/20s  200.00 iters/s
+
+running (10.8s), 002/200 VUs, 1994 complete and 0 interrupted iterations
+storm   [  50% ] 002/200 VUs  10.0s/20s  200.00 iters/s
+
+running (11.8s), 001/200 VUs, 2195 complete and 0 interrupted iterations
+storm   [  55% ] 001/200 VUs  11.0s/20s  200.00 iters/s
+
+running (12.8s), 001/200 VUs, 2395 complete and 0 interrupted iterations
+storm   [  60% ] 001/200 VUs  12.0s/20s  200.00 iters/s
+
+running (13.8s), 002/200 VUs, 2594 complete and 0 interrupted iterations
+storm   [  65% ] 002/200 VUs  13.0s/20s  200.00 iters/s
+
+running (14.8s), 002/200 VUs, 2794 complete and 0 interrupted iterations
+storm   [  70% ] 002/200 VUs  14.0s/20s  200.00 iters/s
+
+running (15.8s), 002/200 VUs, 2994 complete and 0 interrupted iterations
+storm   [  75% ] 002/200 VUs  15.0s/20s  200.00 iters/s
+
+running (16.8s), 002/200 VUs, 3194 complete and 0 interrupted iterations
+storm   [  80% ] 002/200 VUs  16.0s/20s  200.00 iters/s
+
+running (17.8s), 002/200 VUs, 3394 complete and 0 interrupted iterations
+storm   [  85% ] 002/200 VUs  17.0s/20s  200.00 iters/s
+
+running (18.8s), 001/200 VUs, 3595 complete and 0 interrupted iterations
+storm   [  90% ] 001/200 VUs  18.0s/20s  200.00 iters/s
+
+running (19.8s), 002/200 VUs, 3794 complete and 0 interrupted iterations
+storm   [  95% ] 002/200 VUs  19.0s/20s  200.00 iters/s
+
+running (20.8s), 001/200 VUs, 3995 complete and 0 interrupted iterations
+storm   [ 100% ] 001/200 VUs  20.0s/20s  200.00 iters/s
+
+
+  █ THRESHOLDS
+
+    http_req_duration{name:hold}
+    ✓ 'p(99)<500' p(99)=13.92ms
+
+    http_req_duration{name:seatmap}
+    ✓ 'p(99)<200' p(99)=6.37ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 7194    344.943989/s
+    checks_succeeded...: 100.00% 7194 out of 7194
+    checks_failed......: 0.00%   0 out of 7194
+
+    ✓ queue/join 200
+    ✓ hold 201/409
+    ✓ seatmap 200
+
+    HTTP
+    http_req_duration..............: avg=4.86ms p(50)=3.92ms   p(95)=6.18ms  p(99)=10.09ms max=6.66s
+      { expected_response:true }...: avg=4.86ms p(50)=3.92ms   p(95)=6.18ms  p(99)=10.09ms max=6.66s
+      { name:hold }................: avg=7.19ms p(50)=4.88ms   p(95)=6.52ms  p(99)=13.92ms max=6.66s
+      { name:seatmap }.............: avg=1.21ms p(50)=613.93µs p(95)=3.72ms  p(99)=6.37ms  max=77.21ms
+    http_req_failed................: 0.00%  0 out of 7194
+    http_reqs......................: 7194   344.943989/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.5ms  p(50)=8.03ms   p(95)=10.34ms p(99)=32.29ms max=108.57ms
+    iterations.....................: 4000   191.795379/s
+    vus............................: 1      min=0         max=2
+    vus_max........................: 200    min=200       max=200
+
+    NETWORK
+    data_received..................: 40 MB  1.9 MB/s
+    data_sent......................: 1.8 MB 87 kB/s
+
+
+
+
+running (20.9s), 000/200 VUs, 4000 complete and 0 interrupted iterations
+storm ✓ [ 100% ] 000/200 VUs  20s  200.00 iters/s

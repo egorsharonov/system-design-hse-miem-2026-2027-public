@@ -1,0 +1,39 @@
+File: soldout
+Build ID: c62db3767f3fb4a17685c4b2b6a34ac5a908ae88
+Type: cpu
+Time: 2026-12-01 16:50:46 MSK
+Duration: 20s, Total samples = 4.66s (23.30%)
+Showing nodes accounting for 3.32s, 71.24% of 4.66s total
+Dropped 320 nodes (cum <= 0.02s)
+Showing top 30 nodes out of 314
+      flat  flat%   sum%        cum   cum%
+     1.70s 36.48% 36.48%      1.70s 36.48%  internal/runtime/syscall/linux.Syscall6
+     0.84s 18.03% 54.51%      0.84s 18.03%  runtime.futex
+     0.10s  2.15% 56.65%      0.10s  2.15%  runtime.write1
+     0.07s  1.50% 58.15%      0.07s  1.50%  runtime.memclrNoHeapPointers
+     0.06s  1.29% 59.44%      0.20s  4.29%  runtime.mallocgc
+     0.04s  0.86% 60.30%      0.04s  0.86%  runtime.usleep
+     0.03s  0.64% 60.94%      0.53s 11.37%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.03s  0.64% 61.59%      0.05s  1.07%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.03s  0.64% 62.23%      0.04s  0.86%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointer
+     0.03s  0.64% 62.88%      0.03s  0.64%  memeqbody
+     0.03s  0.64% 63.52%      0.03s  0.64%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.03s  0.64% 64.16%      0.06s  1.29%  runtime.mapaccess2_fast64
+     0.02s  0.43% 64.59%      0.03s  0.64%  context.(*cancelCtx).cancel
+     0.02s  0.43% 65.02%      0.04s  0.86%  github.com/exaring/otelpgx.(*Tracer).TraceAcquireStart
+     0.02s  0.43% 65.45%      0.06s  1.29%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Unwatch
+     0.02s  0.43% 65.88%      0.57s 12.23%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.02s  0.43% 66.31%      0.06s  1.29%  go.opentelemetry.io/otel/sdk/trace.(*tracer).Start
+     0.02s  0.43% 66.74%      0.04s  0.86%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.02s  0.43% 67.17%      0.07s  1.50%  regexp.(*Regexp).FindStringSubmatch
+     0.02s  0.43% 67.60%      0.04s  0.86%  runtime.mapassign
+     0.02s  0.43% 68.03%      0.31s  6.65%  runtime.netpoll
+     0.02s  0.43% 68.45%      0.06s  1.29%  runtime.runqgrab
+     0.02s  0.43% 68.88%      0.05s  1.07%  runtime.unlock2
+     0.02s  0.43% 69.31%      0.04s  0.86%  strconv.appendEscapedRune
+     0.02s  0.43% 69.74%      1.29s 27.68%  syscall.write
+     0.02s  0.43% 70.17%      0.04s  0.86%  time.(*Timer).Stop
+     0.02s  0.43% 70.60%      0.04s  0.86%  time.runtimeNow
+     0.01s  0.21% 70.82%      0.05s  1.07%  context.WithTimeout
+     0.01s  0.21% 71.03%      0.07s  1.50%  fmt.(*pp).doPrintf
+     0.01s  0.21% 71.24%      0.30s  6.44%  github.com/exaring/otelpgx.(*Tracer).TraceQueryEnd

@@ -177,6 +177,7 @@ paths:
         "422":
           description: Нарушен лимит пользователя (`hold_limit`) или входные данные не подходят (`validation`)
           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "500": { $ref: "#/components/responses/Error" }
         "503": { $ref: "#/components/responses/Error" }
 
   /v1/holds/{id}:

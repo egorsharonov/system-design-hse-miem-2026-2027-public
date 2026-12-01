@@ -1,0 +1,3 @@
+code=lesson-5 route=POST /v1/holds vUs=24 same user / distinct seats
+status counts: {422: 16, 201: 8} active holds before cleanup: 8
+cleanup: successful holds released

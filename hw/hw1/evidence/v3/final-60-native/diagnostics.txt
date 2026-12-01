@@ -1,0 +1,4 @@
+{"time": "2026-12-01T13:44:50.901443514Z", "msg": "eventbus: обработчик вернул ошибку", "err": "catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}
+{"time": "2026-12-01T13:44:50.901459198Z", "msg": "eventbus: обработчик вернул ошибку", "err": "catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}
+{"time": "2026-12-01T13:45:23.628931974Z", "msg": "eventbus: обработчик вернул ошибку", "err": "catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}
+{"time": "2026-12-01T13:45:23.629188282Z", "msg": "eventbus: обработчик вернул ошибку", "err": "catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}

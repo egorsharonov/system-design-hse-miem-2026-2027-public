@@ -1,0 +1,1 @@
+{"time": "2026-12-01T13:41:34.490237164Z", "msg": "eventbus: обработчик вернул ошибку", "err": "catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}
