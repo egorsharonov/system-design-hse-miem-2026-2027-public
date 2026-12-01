@@ -157,7 +157,7 @@ func TestGroupHoldRollsBackOnCompetingSingleSeat(t *testing.T) {
 	sector, user := uuid.New(), uuid.New()
 	store := bookingpg.New(pool)
 	svc := app.New(store, groupCatalog{fakeCatalog{event, venue}, map[uuid.UUID][]catalogapi.SeatPosition{
-		sector: {{ID: 1, RowNo: 1, SeatNo: 1}, {ID: 2, RowNo: 1, SeatNo: 2}, {ID: 3, RowNo: 1, SeatNo: 3}, {ID: 4, RowNo: 1, SeatNo: 4}},
+		sector: {{ID: 1, RowNo: 1, SeatNo: 1}, {ID: 2, RowNo: 1, SeatNo: 2}, {ID: 4, RowNo: 1, SeatNo: 3}, {ID: 6, RowNo: 1, SeatNo: 4}},
 	}}, fakeQueue{}, fakePayment{}, fakeTickets{}, app.Options{}, slog.Default())
 
 	locked, proceed := make(chan struct{}), make(chan struct{})
@@ -167,12 +167,12 @@ func TestGroupHoldRollsBackOnCompetingSingleSeat(t *testing.T) {
 	defer proceedWithSingle()
 	go func() {
 		singleDone <- store.InTx(ctx, func(tx app.Tx) error {
-			if err := tx.LockSeat(ctx, event, 3); err != nil {
+			if err := tx.LockSeat(ctx, event, 4); err != nil {
 				return err
 			}
 			close(locked)
 			<-proceed
-			return tx.InsertHold(ctx, domain.NewHold(event, 3, uuid.New(), time.Now(), time.Minute))
+			return tx.InsertHold(ctx, domain.NewHold(event, 4, uuid.New(), time.Now(), time.Minute))
 		})
 	}()
 	select {

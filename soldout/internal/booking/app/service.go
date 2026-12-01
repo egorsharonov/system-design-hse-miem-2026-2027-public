@@ -28,7 +28,7 @@ type Tx interface {
 	LockSeat(ctx context.Context, eventID uuid.UUID, seatID int64) error
 	LockGroupSector(ctx context.Context, eventID, sectorID uuid.UUID) error
 	FindGroup(ctx context.Context, eventID, userID uuid.UUID, key string) (api.GroupHold, error)
-	GroupTakenSeats(ctx context.Context, eventID uuid.UUID) (map[int64]struct{}, error)
+	GroupTakenSeats(ctx context.Context, eventID uuid.UUID, seatIDs []int64) (map[int64]struct{}, error)
 	InsertGroup(ctx context.Context, group api.GroupHold, key string) error
 	InsertGroupHold(ctx context.Context, groupID uuid.UUID, position int, h domain.Hold) error
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)

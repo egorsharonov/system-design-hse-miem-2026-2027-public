@@ -62,9 +62,27 @@ func (q *queries) FindGroup(ctx context.Context, eventID, userID uuid.UUID, key 
 	return result, nil
 }
 
-func (q *queries) GroupTakenSeats(ctx context.Context, eventID uuid.UUID) (map[int64]struct{}, error) {
-	rows, err := q.db.Query(ctx, `/* booking.group_taken_event */
-		SELECT seat_id FROM holds WHERE event_id = $1 AND status IN ('active', 'confirmed')`, eventID)
+func (q *queries) GroupTakenSeats(ctx context.Context, eventID uuid.UUID, seatIDs []int64) (map[int64]struct{}, error) {
+	if len(seatIDs) == 0 {
+		return nil, nil
+	}
+	minID, maxID := seatIDs[0], seatIDs[0]
+	for _, id := range seatIDs[1:] {
+		minID = min(minID, id)
+		maxID = max(maxID, id)
+	}
+	var rows pgx.Rows
+	var err error
+	if maxID-minID == int64(len(seatIDs)-1) {
+		// ID уникальны в геометрии. Для сплошного диапазона PostgreSQL читает один диапазон индекса.
+		rows, err = q.db.Query(ctx, `/* booking.group_taken_range */
+			SELECT seat_id FROM holds WHERE event_id = $1 AND status IN ('active', 'confirmed') AND seat_id BETWEEN $2 AND $3`,
+			eventID, minID, maxID)
+	} else {
+		rows, err = q.db.Query(ctx, `/* booking.group_taken_ids */
+			SELECT seat_id FROM holds WHERE event_id = $1 AND status IN ('active', 'confirmed') AND seat_id = ANY($2)`,
+			eventID, seatIDs)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("booking/pg: group taken seats: %w", err)
 	}

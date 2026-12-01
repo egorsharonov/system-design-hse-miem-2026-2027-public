@@ -97,7 +97,11 @@ func (s *Service) CreateGroupHold(ctx context.Context, in api.CreateGroupHoldInp
 
 func (s *Service) allocateGroup(ctx context.Context, tx Tx, in api.CreateGroupHoldInput, seats []catalogapi.SeatPosition) (api.GroupHold, error) {
 	searchCtx, searchSpan := otel.Start(ctx, "booking.find_group")
-	taken, err := tx.GroupTakenSeats(searchCtx, in.EventID)
+	seatIDs := make([]int64, len(seats))
+	for i, seat := range seats {
+		seatIDs[i] = seat.ID
+	}
+	taken, err := tx.GroupTakenSeats(searchCtx, in.EventID, seatIDs)
 	if err != nil {
 		otel.End(searchSpan, &err)
 		return api.GroupHold{}, err
