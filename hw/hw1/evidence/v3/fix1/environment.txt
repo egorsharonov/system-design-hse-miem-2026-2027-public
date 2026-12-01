@@ -1,0 +1,12 @@
+1704fea929327baabd9e3275cf009cc53c86163a
+2026-12-01T13:30:20Z
+group_rate=40 group_duration=60s
+/sysdis-hw1-postgres-1 1000000000 1073741824 sha256:446b262731f8204d231128971bce179b883c5f7f92f01c43d9604e15c8d1ae9e
+/sysdis-hw1-soldout-1 2000000000 536870912 sha256:e626422afa41492121731f35363e7b33305f792e0cf3176faa95d0adc4506c6a
+{"checks":{"postgres":"ok","valkey":"ok"},"db_acquire_timeout":"2s","db_max_conns":40,"go":"go1.27.4","gomaxprocs":2,"gomemlimit":461373440,"numcpu":16,"pgbouncer":"PgBouncer 1.26.1","ready":true}
+
+{"name":"soldout-outbox","connector":{"state":"RUNNING","worker_id":"172.25.0.16:8083","version":"3.6.4.Final"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"172.25.0.16:8083","version":"3.6.4.Final"}],"type":"source"}
+k6_exit=0
+storm_exit=0
+storm_target_iterations_per_second=200
+storm_duration=20s

@@ -21,8 +21,6 @@ import (
 	queueapi "github.com/nikolaysavelev/soldout/internal/queue/api"
 )
 
-// Интеграционный тест: два (и более) конкурентных hold на одно место → ровно один успех (I1).
-// Требует Docker; пропускается с -short.
 func bookingTestDB(t *testing.T) (context.Context, *db.Pool) {
 	t.Helper()
 	if testing.Short() {
@@ -58,6 +56,7 @@ func bookingTestDB(t *testing.T) (context.Context, *db.Pool) {
 	return ctx, pool
 }
 
+// TestConcurrentHolds_ExactlyOneWins проверяет I1 для конкурентных удержаний одного места.
 func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	ctx, pool := bookingTestDB(t)
 	eventID := uuid.MustParse("10000000-0000-4000-8000-000000000001")

@@ -1,0 +1,7 @@
+ state  | wait_event_type |     wait_event      | count
+--------+-----------------+---------------------+-------
+ idle   | Client          | ClientRead          |    18
+ active | Lock            | transactionid       |     2
+ active | Client          | WalSenderWaitForWal |     1
+ active | IO              | WalSync             |     1
+(4 rows)

@@ -1,0 +1,5 @@
+{"time": "2026-12-01T13:23:48.62532029Z", "msg": "http", "route": "/v1/holds/group", "status": 500, "duration_ms": 105.105, "trace_id": "af32bcd74e764bb6a640c66a41d482d3"}
+records=1
+{"time":"2026-12-01T13:23:48.625241179Z","level":"ERROR","msg":"необработанная ошибка","request_id":"4670c90f03ad/348n8kffZ9-000643","err":"booking/pg: lock group sector: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)","path":"/v1/holds/group","trace_id":"af32bcd74e764bb6a640c66a41d482d3","span_id":"7a718181d236d0c9"}
+{"time":"2026-12-01T13:23:48.62532029Z","level":"INFO","msg":"http","request_id":"4670c90f03ad/348n8kffZ9-000643","method":"POST","route":"/v1/holds/group","path":"/v1/holds/group","status":500,"bytes":76,"duration_ms":105.105,"trace_id":"af32bcd74e764bb6a640c66a41d482d3","span_id":"7a718181d236d0c9"}
+{"time":"2026-12-01T13:24:22.798182319Z","level":"ERROR","msg":"eventbus: обработчик вернул ошибку","topic":"booking.seat_state","key":"10000000-0000-4000-8000-000000000002:122443","err":"catalog/pg: bump version: ERROR: canceling statement due to statement timeout (SQLSTATE 57014)"}

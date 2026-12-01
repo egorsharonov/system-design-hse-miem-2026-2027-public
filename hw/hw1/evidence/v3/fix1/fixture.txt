@@ -1,0 +1,11 @@
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml exec -T postgres psql -U soldout -d soldout -v ON_ERROR_STOP=1 -f - < seed/hw1-group-holds.sql
+BEGIN
+SET
+SET
+LOCK TABLE
+DO
+psql:<stdin>:65: NOTICE:  V3: добавлено 25900 активных удержаний и записей проекции, TTL 30 мин
+ANALYZE
+ANALYZE
+ANALYZE
+COMMIT

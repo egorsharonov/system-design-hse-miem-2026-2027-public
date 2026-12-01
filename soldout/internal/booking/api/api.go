@@ -111,6 +111,7 @@ type GroupHold struct {
 	Seats     []GroupHoldSeat `json:"seats"`
 }
 
+// GroupHoldSeat связывает место отрезка с идентификатором удержания для checkout.
 type GroupHoldSeat struct {
 	HoldID uuid.UUID `json:"hold_id"`
 	SeatID int64     `json:"seat_id"`

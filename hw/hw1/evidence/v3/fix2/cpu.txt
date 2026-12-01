@@ -1,0 +1,39 @@
+File: soldout
+Build ID: 7bb9ba2c315203131da33f6684db27af0c163272
+Type: cpu
+Time: 2026-12-01 16:38:04 MSK
+Duration: 20s, Total samples = 3.22s (16.10%)
+Showing nodes accounting for 2.50s, 77.64% of 3.22s total
+Dropped 190 nodes (cum <= 0.02s)
+Showing top 30 nodes out of 297
+      flat  flat%   sum%        cum   cum%
+     1.24s 38.51% 38.51%      1.24s 38.51%  internal/runtime/syscall/linux.Syscall6
+     0.69s 21.43% 59.94%      0.69s 21.43%  runtime.futex
+     0.05s  1.55% 61.49%      0.05s  1.55%  runtime.write1
+     0.03s  0.93% 62.42%      0.22s  6.83%  runtime.netpoll
+     0.03s  0.93% 63.35%      0.08s  2.48%  runtime.stealWork
+     0.03s  0.93% 64.29%      0.03s  0.93%  runtime.usleep
+     0.02s  0.62% 64.91%      0.02s  0.62%  context.value
+     0.02s  0.62% 65.53%      0.02s  0.62%  encoding/hex.Encode (inline)
+     0.02s  0.62% 66.15%      0.19s  5.90%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).appendParam
+     0.02s  0.62% 66.77%      0.91s 28.26%  github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecStatement
+     0.02s  0.62% 67.39%      0.34s 10.56%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.02s  0.62% 68.01%      0.05s  1.55%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.02s  0.62% 68.63%      0.22s  6.83%  github.com/nikolaysavelev/soldout/internal/catalog/app.(*Service).GroupSeats
+     0.02s  0.62% 69.25%      0.02s  0.62%  github.com/prometheus/client_golang/prometheus.(*histogram).findBucket
+     0.02s  0.62% 69.88%      0.02s  0.62%  github.com/prometheus/client_golang/prometheus.matchLabelValues
+     0.02s  0.62% 70.50%      0.02s  0.62%  internal/runtime/maps.memHashAES
+     0.02s  0.62% 71.12%      0.03s  0.93%  regexp.(*Regexp).tryBacktrack
+     0.02s  0.62% 71.74%      0.02s  0.62%  runtime.(*waitq).dequeue
+     0.02s  0.62% 72.36%      0.03s  0.93%  runtime.mallocgcTinySC2
+     0.02s  0.62% 72.98%      0.02s  0.62%  runtime.mapaccess2_fast64
+     0.02s  0.62% 73.60%      0.02s  0.62%  runtime.memclrNoHeapPointers
+     0.02s  0.62% 74.22%      0.02s  0.62%  runtime.nanotime (inline)
+     0.02s  0.62% 74.84%      0.08s  2.48%  runtime.notesleep
+     0.02s  0.62% 75.47%      0.02s  0.62%  runtime.wirep
+     0.02s  0.62% 76.09%      0.02s  0.62%  sync/atomic.CompareAndSwapPointer
+     0.01s  0.31% 76.40%      0.03s  0.93%  context.(*valueCtx).Value
+     0.01s  0.31% 76.71%      0.02s  0.62%  encoding/json/v2.makeTimeArshaler.func4
+     0.01s  0.31% 77.02%      0.03s  0.93%  fmt.(*pp).doPrintf
+     0.01s  0.31% 77.33%      0.04s  1.24%  fmt.errorf
+     0.01s  0.31% 77.64%      0.13s  4.04%  github.com/exaring/otelpgx.(*Tracer).TraceQueryEnd

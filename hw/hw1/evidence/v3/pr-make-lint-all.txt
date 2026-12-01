@@ -1,0 +1,47 @@
+go vet ./...
+<gopath>/bin/go-arch-lint check --output-color=false
+module: github.com/nikolaysavelev/soldout
+linters:
+   On | Base: component imports # always on
+   On | Advanced: vendor imports # switch 'allow.depOnAnyVendor = false' (or delete) to on
+  Off | Advanced: method calls and dependency injections # switch 'allow.deepScan = true' (or delete) to on
+
+OK - No warnings found
+lint-migrations: ok
+lint-semgrep: ok (3 файлов)
+Unable to find image 'ghcr.io/yannh/kubeconform:v0.8.0' locally
+v0.8.0: Pulling from yannh/kubeconform
+be8b6fa8070b: Pulling fs layer
+db0f07ce641d: Pulling fs layer
+4e2b705e3bec: Pulling fs layer
+4e2b705e3bec: Download complete
+4e2b705e3bec: Pull complete
+be8b6fa8070b: Download complete
+db0f07ce641d: Download complete
+db0f07ce641d: Pull complete
+be8b6fa8070b: Pull complete
+Digest: sha256:faffaf43f95aa6425306e1ab8d6fcad72acb9049158f38e574c085ea1ec0f64e
+Status: Downloaded newer image for ghcr.io/yannh/kubeconform:v0.8.0
+kubeconform: Summary: 12 resources found parsing stdin - Valid: 12, Invalid: 0, Errors: 0, Skipped: 0
+Unable to find image 'openpolicyagent/conftest:v0.71.0' locally
+v0.71.0: Pulling from openpolicyagent/conftest
+783d1b59fd48: Pulling fs layer
+8308fcc2c722: Pulling fs layer
+5281c405ce2e: Pulling fs layer
+aabb31fb4738: Pulling fs layer
+44136fa355b3: Already exists
+049f7a56ff4d: Download complete
+783d1b59fd48: Download complete
+aabb31fb4738: Download complete
+5281c405ce2e: Download complete
+8308fcc2c722: Download complete
+5281c405ce2e: Pull complete
+aabb31fb4738: Pull complete
+8308fcc2c722: Pull complete
+783d1b59fd48: Pull complete
+Digest: sha256:3ec6dad358db08acecda56b7a3184037cd810394a65046fafa4f33c7750141b1
+Status: Downloaded newer image for openpolicyagent/conftest:v0.71.0
+политики (conftest verify): 9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions, 0 skipped
+
+6 tests, 6 passed, 0 warnings, 0 failures, 0 exceptions
+lint-k8s: ok

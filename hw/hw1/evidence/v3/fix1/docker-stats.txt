@@ -1,0 +1,3 @@
+NAME                    CPU %     MEM USAGE / LIMIT
+sysdis-hw1-postgres-1   30.67%    149.3MiB / 1GiB
+sysdis-hw1-soldout-1    31.49%    47.8MiB / 512MiB

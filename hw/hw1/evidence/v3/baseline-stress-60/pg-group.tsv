@@ -1,0 +1,7 @@
+booking.group_taken_event	3599	119085456	37847.374	10.516	1814820	0
+booking.lock_user	7199	7199	29086.161	4.040	0	0
+booking.insert_group_hold	14396	14396	2163.950	0.150	418325	0
+booking.insert_group	3599	3599	251.495	0.070	19651	0
+booking.lock_seat	14396	14396	101.844	0.007	0	0
+booking.find_group_hold	3600	0	101.714	0.028	9654	0
+booking.lock_order	1438	1438	29.079	0.020	5227	0

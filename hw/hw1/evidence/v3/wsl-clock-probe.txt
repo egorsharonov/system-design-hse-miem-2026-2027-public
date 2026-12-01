@@ -1,0 +1,7 @@
+2026-12-01T13:50:27.600271+00:00 realtime_step_ms=-3853.2 monotonic_step_ms=100.1 monotonic_raw_step_ms=109.1
+2026-12-01T13:50:34.329199+00:00 realtime_step_ms=6728.9 monotonic_step_ms=100.3 monotonic_raw_step_ms=109.4
+2026-12-01T13:51:00.346185+00:00 realtime_step_ms=-3805.2 monotonic_step_ms=100.1 monotonic_raw_step_ms=109.2
+2026-12-01T13:51:07.201461+00:00 realtime_step_ms=6754.9 monotonic_step_ms=100.1 monotonic_raw_step_ms=109.2
+2026-12-01T13:51:32.584791+00:00 realtime_step_ms=-4341.5 monotonic_step_ms=100.0 monotonic_raw_step_ms=109.1
+2026-12-01T13:51:39.311626+00:00 realtime_step_ms=6726.8 monotonic_step_ms=100.3 monotonic_raw_step_ms=109.4
+offset_changes_over_100ms=6
