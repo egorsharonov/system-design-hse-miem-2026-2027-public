@@ -1,0 +1,25 @@
+checkout_verified_by_git=fb084b921bf7cb7af7b4db0cabbb14407a6117d6
+lesson=05 mode=compose project=sysdis-hw1-audit
+start=make up-stack LESSON=05 MODE=compose + make cdc-register LESSON=05 MODE=compose
+seed=80000 fixture=25900 event=2 rate=60/s duration=60s
+{"checks":{"postgres":"ok","valkey":"ok"},"db_acquire_timeout":"2s","db_max_conns":40,"go":"go1.27.4","gomaxprocs":2,"gomemlimit":461373440,"numcpu":16,"pgbouncer":"PgBouncer 1.26.1","ready":true}
+lb 1000000000 134217728
+postgres 1000000000 1073741824
+soldout 2000000000 536870912
+k6.exe v1.3.0 (commit/5870e99ae8, go1.25.1, windows/amd64)
+k6_exit=0
+queue_depth=0 pending_notifications=0
+make lint-all=OK
+make test=OK
+k6_windows=OK
+I1  нет двух active hold на одно (event, seat)                                     0          OK
+I2  нет двух tickets на одно (event, seat)                                         0          OK
+I3  у каждого paid заказа есть ticket на каждую позицию                            0          OK
+I4  у пользователя ≤ 4 билетов на мероприятие                                      0          OK
+I7  полная смежная группа одного пользователя, события и срока                     0          OK
+I8  у пользователя ≤ 4 active/confirmed hold на мероприятие                        0          OK
+I6  проекция карты (catalog_seat_state) совпадает с истиной (holds) — с занятия 2  0          OK
+I5  каждому paid заказу — ровно одна notification (с занятия 3)                    0          OK
+active holds=37424 confirmed holds=2880 orders=720 paid=720 tickets=2880
+groups=3601 group members=14404
+Все инварианты соблюдены.
