@@ -1,0 +1,39 @@
+File: soldout
+Build ID: 7bb9ba2c315203131da33f6684db27af0c163272
+Type: cpu
+Time: 2026-12-01 16:34:51 MSK
+Duration: 20s, Total samples = 3.40s (17.00%)
+Showing nodes accounting for 2.34s, 68.82% of 3.40s total
+Dropped 244 nodes (cum <= 0.02s)
+Showing top 30 nodes out of 354
+      flat  flat%   sum%        cum   cum%
+     1.01s 29.71% 29.71%      1.01s 29.71%  internal/runtime/syscall/linux.Syscall6
+     0.68s 20.00% 49.71%      0.68s 20.00%  runtime.futex
+     0.06s  1.76% 51.47%      0.09s  2.65%  regexp.(*Regexp).tryBacktrack
+     0.06s  1.76% 53.24%      0.06s  1.76%  runtime.write1
+     0.04s  1.18% 54.41%      0.04s  1.18%  runtime.lock2
+     0.04s  1.18% 55.59%      0.14s  4.12%  runtime.mallocgc
+     0.03s  0.88% 56.47%      0.04s  1.18%  runtime.(*unwinder).resolveInternal
+     0.03s  0.88% 57.35%      0.03s  0.88%  runtime.memmove
+     0.02s  0.59% 57.94%      0.03s  0.88%  context.value
+     0.02s  0.59% 58.53%      0.86s 25.29%  github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecStatement
+     0.02s  0.59% 59.12%      0.40s 11.76%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).readUntilRowDescription
+     0.02s  0.59% 59.71%      0.45s 13.24%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.02s  0.59% 60.29%      0.03s  0.88%  internal/poll.(*FD).readUnlock
+     0.02s  0.59% 60.88%      0.02s  0.59%  internal/runtime/maps.(*Map).Used
+     0.02s  0.59% 61.47%      0.02s  0.59%  net/textproto.mustHaveFieldNameColon
+     0.02s  0.59% 62.06%      0.02s  0.59%  runtime.(*mspan).writeHeapBitsSmall
+     0.02s  0.59% 62.65%      0.02s  0.59%  runtime.execute
+     0.02s  0.59% 63.24%      0.46s 13.53%  runtime.findRunnable
+     0.02s  0.59% 63.82%      0.02s  0.59%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.02s  0.59% 64.41%      0.02s  0.59%  runtime.memclrNoHeapPointers
+     0.02s  0.59% 65.00%      0.02s  0.59%  runtime.scanObjectSmall
+     0.02s  0.59% 65.59%      0.51s 15.00%  runtime.schedule
+     0.02s  0.59% 66.18%      0.02s  0.59%  runtime.sellock
+     0.02s  0.59% 66.76%      0.02s  0.59%  runtime.usleep
+     0.02s  0.59% 67.35%      0.06s  1.76%  time.runtimeNow
+     0.01s  0.29% 67.65%      0.19s  5.59%  _.goready.func1
+     0.01s  0.29% 67.94%      0.02s  0.59%  context.(*cancelCtx).cancel
+     0.01s  0.29% 68.24%      0.18s  5.29%  github.com/exaring/otelpgx.(*Tracer).TraceQueryEnd
+     0.01s  0.29% 68.53%      0.09s  2.65%  github.com/exaring/otelpgx.(*Tracer).TraceQueryStart
+     0.01s  0.29% 68.82%      0.66s 19.41%  github.com/jackc/pgx/v5.(*Conn).Query

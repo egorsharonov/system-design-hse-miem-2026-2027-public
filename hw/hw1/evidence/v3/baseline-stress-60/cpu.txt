@@ -1,0 +1,39 @@
+File: soldout
+Build ID: 398dfceee5343c993c4f56482a6c513c8a72de94
+Type: cpu
+Time: 2026-12-01 16:24:06 MSK
+Duration: 20s, Total samples = 10.64s (53.20%)
+Showing nodes accounting for 7.25s, 68.14% of 10.64s total
+Dropped 494 nodes (cum <= 0.05s)
+Showing top 30 nodes out of 237
+      flat  flat%   sum%        cum   cum%
+     2.38s 22.37% 22.37%      2.38s 22.37%  internal/runtime/syscall/linux.Syscall6
+     0.52s  4.89% 27.26%      0.52s  4.89%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     0.46s  4.32% 31.58%      0.46s  4.32%  runtime.futex
+     0.43s  4.04% 35.62%      0.74s  6.95%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.27s  2.54% 38.16%      0.71s  6.67%  internal/runtime/maps.(*table).uncheckedPutSlot
+     0.22s  2.07% 40.23%      6.04s 56.77%  github.com/nikolaysavelev/soldout/internal/booking/adapters/pg.(*queries).GroupTakenSeats
+     0.22s  2.07% 42.29%      2.20s 20.68%  runtime.mapassign_fast64
+     0.20s  1.88% 44.17%      0.31s  2.91%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.20s  1.88% 46.05%      1.76s 16.54%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.18s  1.69% 47.74%      0.43s  4.04%  runtime.mallocgcTinySC2
+     0.17s  1.60% 49.34%      1.27s 11.94%  internal/runtime/maps.(*table).split
+     0.17s  1.60% 50.94%      0.17s  1.60%  runtime.getMCache (inline)
+     0.16s  1.50% 52.44%      1.97s 18.52%  github.com/jackc/pgx/v5/pgconn.(*PgConn).receiveMessage
+     0.15s  1.41% 53.85%      0.15s  1.41%  internal/runtime/maps.memHash64AES
+     0.14s  1.32% 55.17%      0.14s  1.32%  internal/runtime/maps.ctrlGroup.matchEmptyOrDeleted (inline)
+     0.13s  1.22% 56.39%      1.39s 13.06%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.13s  1.22% 57.61%      0.32s  3.01%  runtime.scanObject
+     0.12s  1.13% 58.74%      0.16s  1.50%  runtime.findObject
+     0.12s  1.13% 59.87%      0.27s  2.54%  runtime.tryDeferToSpanScan
+     0.12s  1.13% 61.00%      0.18s  1.69%  runtime.typedmemmove
+     0.11s  1.03% 62.03%      0.16s  1.50%  github.com/jackc/pgx/v5/pgproto3.(*DataRow).Decode
+     0.10s  0.94% 62.97%      0.13s  1.22%  runtime.typePointers.next
+     0.08s  0.75% 63.72%      2.05s 19.27%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).receiveMessage
+     0.08s  0.75% 64.47%      0.08s  0.75%  runtime.memmove
+     0.08s  0.75% 65.23%      0.08s  0.75%  runtime.releasem (inline)
+     0.07s  0.66% 65.88%      0.07s  0.66%  runtime.ifaceeq
+     0.06s  0.56% 66.45%      0.81s  7.61%  runtime.mallocgc
+     0.06s  0.56% 67.01%      0.16s  1.50%  runtime.mallocgcSmallScanSlowPath
+     0.06s  0.56% 67.58%      0.16s  1.50%  runtime.scanObjectsSmall
+     0.06s  0.56% 68.14%      0.06s  0.56%  runtime.spanClass.sizeclass (inline)

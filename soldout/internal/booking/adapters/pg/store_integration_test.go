@@ -21,14 +21,13 @@ import (
 	queueapi "github.com/nikolaysavelev/soldout/internal/queue/api"
 )
 
-// Интеграционный тест: два (и более) конкурентных hold на одно место → ровно один успех (I1).
-// Требует Docker; пропускается с -short.
-func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
+func bookingTestDB(t *testing.T) (context.Context, *db.Pool) {
+	t.Helper()
 	if testing.Short() {
 		t.Skip("интеграционный тест: нужен Docker (пропуск с -short)")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-	defer cancel()
+	t.Cleanup(cancel)
 
 	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
 		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
@@ -54,7 +53,12 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	if err := db.Seed(ctx, pool, 3000, nil); err != nil {
 		t.Fatalf("seed: %v", err)
 	}
+	return ctx, pool
+}
 
+// TestConcurrentHolds_ExactlyOneWins проверяет I1 для конкурентных удержаний одного места.
+func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
+	ctx, pool := bookingTestDB(t)
 	eventID := uuid.MustParse("10000000-0000-4000-8000-000000000001")
 	venueID := uuid.MustParse("20000000-0000-4000-8000-000000000001")
 	svc := app.New(bookingpg.New(pool), fakeCatalog{eventID: eventID, venueID: venueID}, fakeQueue{}, fakePayment{}, fakeTickets{},
@@ -168,6 +172,9 @@ func (f fakeCatalog) GetEvent(_ context.Context, id uuid.UUID) (catalogapi.Event
 }
 func (f fakeCatalog) GetSeat(_ context.Context, seatID int64) (catalogapi.Seat, error) {
 	return catalogapi.Seat{ID: seatID, VenueID: f.venueID}, nil
+}
+func (f fakeCatalog) GroupSeats(context.Context, uuid.UUID, uuid.UUID) ([]catalogapi.SeatPosition, error) {
+	return nil, catalogapi.ErrSectorNotFound
 }
 func (f fakeCatalog) SeatMap(context.Context, uuid.UUID) (catalogapi.SeatMap, error) {
 	return catalogapi.SeatMap{}, nil

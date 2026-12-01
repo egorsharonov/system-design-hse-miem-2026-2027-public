@@ -5,6 +5,8 @@
 //	I3  у каждого paid заказа есть ticket на каждую позицию
 //	I4  у пользователя ≤ 4 билетов на мероприятие
 //	I5  (с занятия 3) каждому paid заказу соответствует ровно одна notification — включается флагом -i5
+//	I7  состав каждой группы совпадает с заявленным отрезком в каталоге
+//	I8  у пользователя ≤ 4 active/confirmed hold на мероприятие
 //
 // Выход: таблица; код возврата 1 при нарушении.
 package main
@@ -44,6 +46,28 @@ var invariants = []invariant{
 		SELECT count(*) FROM (
 			SELECT o.user_id, o.event_id FROM tickets t JOIN orders o ON o.id = t.order_id
 			GROUP BY o.user_id, o.event_id HAVING count(*) > 4
+		) d`},
+	{"I7", "полная смежная группа одного пользователя, события и срока", `
+		SELECT count(*) FROM (
+			SELECT g.id FROM hold_groups g
+			LEFT JOIN holds h ON h.group_id = g.id
+			LEFT JOIN seats s ON s.id = h.seat_id
+			LEFT JOIN sectors sec ON sec.id = s.sector_id
+			LEFT JOIN events ev ON ev.id = g.event_id
+			GROUP BY g.id
+			HAVING count(h.id) <> g.seat_count
+				OR bool_or(h.event_id IS DISTINCT FROM g.event_id OR h.user_id IS DISTINCT FROM g.user_id
+					OR h.expires_at IS DISTINCT FROM g.expires_at
+					OR s.sector_id IS DISTINCT FROM g.sector_id OR s.row_no IS DISTINCT FROM g.row_no
+					OR h.group_position > g.seat_count
+					OR s.seat_no IS DISTINCT FROM g.first_seat_no::bigint + h.group_position - 1
+					OR sec.kind IS DISTINCT FROM 'seated' OR ev.id IS NULL
+					OR sec.venue_id IS DISTINCT FROM ev.venue_id)
+		) d`},
+	{"I8", "у пользователя ≤ 4 active/confirmed hold на мероприятие", `
+		SELECT count(*) FROM (
+			SELECT event_id, user_id FROM holds WHERE status IN ('active', 'confirmed')
+			GROUP BY event_id, user_id HAVING count(*) > 4
 		) d`},
 }
 
@@ -115,17 +139,21 @@ func main() {
 	}
 	tw.Flush()
 
-	var stats struct{ holds, confirmed, orders, paid, tickets int64 }
+	var stats struct{ holds, confirmed, orders, paid, tickets, groups, members int64 }
 	statsErr := pool.QueryRow(ctx, `/* invariants.stats */ SELECT
 		(SELECT count(*) FROM holds WHERE status = 'active'),
 		(SELECT count(*) FROM holds WHERE status = 'confirmed'),
 		(SELECT count(*) FROM orders),
 		(SELECT count(*) FROM orders WHERE status = 'paid'),
-		(SELECT count(*) FROM tickets)`).Scan(&stats.holds, &stats.confirmed, &stats.orders, &stats.paid, &stats.tickets)
+		(SELECT count(*) FROM tickets),
+		(SELECT count(*) FROM hold_groups),
+		(SELECT count(*) FROM holds WHERE group_id IS NOT NULL)`).Scan(
+		&stats.holds, &stats.confirmed, &stats.orders, &stats.paid, &stats.tickets, &stats.groups, &stats.members)
 	if statsErr != nil {
 		fmt.Printf("\nстатистика недоступна: %v\n", statsErr)
 	} else {
 		fmt.Printf("\nactive holds=%d confirmed holds=%d orders=%d paid=%d tickets=%d\n", stats.holds, stats.confirmed, stats.orders, stats.paid, stats.tickets)
+		fmt.Printf("groups=%d group members=%d\n", stats.groups, stats.members)
 	}
 
 	if violations > 0 {

@@ -1,0 +1,23 @@
+TraceQL: { name = "POST /v1/holds/group" }  (последние 5 минут)
+найдено: 20
+054c80cff34842a39df5a5c2db13208d       9 мс  <root span not yet received>
+09184b78e943418d991adda5306440ac       9 мс  <root span not yet received>
+05be6b1a86bd4c1b844db40826f50ff6       8 мс  <root span not yet received>
+01954f283f7d44cf87657bf3b39962bd       8 мс  <root span not yet received>
+17062beb7e4847bb94c282a27fd01354       8 мс  <root span not yet received>
+0f563fff57d54a51b7e70ec766018cab       7 мс  <root span not yet received>
+0d65fbe7ec4242949c37fbe72b60ce62       7 мс  <root span not yet received>
+0e193081e4bf4ac09f1fb5488105dddf       7 мс  <root span not yet received>
+1336ad8bd93046a5a56a5852c1864b58       7 мс  <root span not yet received>
+0ef60d2016bd48a9bf2f456cfa161dda       7 мс  <root span not yet received>
+03c59dff857444e5b052f7db2b87f190       7 мс  <root span not yet received>
+005fdc71c0b04a83a1fc9cb53b5821b7       7 мс  <root span not yet received>
+02575b977eb64873a9a6cb4e2d5850e6       7 мс  <root span not yet received>
+04d1ea76267349e28b93d8a00d4ddd63       7 мс  <root span not yet received>
+104b3deafac04ac69caca387357f3fd2       6 мс  <root span not yet received>
+094e3d1dfc5a43dabc669f3b18dff0d8       6 мс  <root span not yet received>
+0584c72c371145608e85821b511db1d6       6 мс  <root span not yet received>
+0afee1056d31488b96a48c887d45a98c       6 мс  <root span not yet received>
+0e5ba7073be24018a828900e6ddc2e25       6 мс  <root span not yet received>
+07ca178a631d46c081b7f8e0fd02e958       6 мс  <root span not yet received>
+Grafana:  http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%20%3D%20%5C%22POST%20/v1/holds/group%5C%22%20%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D

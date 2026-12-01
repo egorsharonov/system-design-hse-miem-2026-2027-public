@@ -51,6 +51,7 @@ export VERSION ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 
 .PHONY: help build up up-01 up-02 up-lite up-obs down logs ps seed psql switch switch-apply \
         smoke storm storm-short hot-row waiting-room holds-any-demo queue-status checkout checkout-storm pay-demo \
+        group-holds group-holds-fixture \
         invariants invariants-local lint-arch lint-arch-install lint-migrations lint-semgrep lint-asyncapi fitness-red-semgrep lint-all test test-unit vet fmt \
         pprof-top pprof-window pprof-heap pg-top pg-reset pg-activity explain-seatstates results docker-stats pgbouncer-pools \
         break-cache break-admission break-pool break-prepared break-goroutine restore \
@@ -61,6 +62,7 @@ help:
 	@echo "Стенд:      up (=up-05) | up-02 | up-01 | up-lite | down | switch BRANCH=demo/l4-otel | logs | ps | psql"
 	@echo "Нагрузка:   smoke | storm (2 мин) | storm-short (60 с) | hot-row | waiting-room | holds-any-demo"
 	@echo "Занятие 4:  checkout (150 VU, 90 с) | checkout-storm (= checkout WITH_STORM=1) | pay-demo"
+	@echo "HW1 V3:     group-holds (60 итераций/с, 60 с) | group-holds-fixture (чистое мероприятие 2)"
 	@echo "Трейсы:     trace-last | traces-slow [Q=TraceQL] | trace-json TRACE=<id> | grafana-token"
 	@echo "Проверки:   invariants | lint-arch | lint-migrations | lint-all | test | test-unit | results"
 	@echo "Профиль:    pprof-top | pprof-heap | pg-top | pg-reset | pg-activity | explain-seatstates | docker-stats"
@@ -347,6 +349,24 @@ endif
 
 checkout-storm:
 	$(MAKE) checkout WITH_STORM=1
+
+# ---------- HW1: групповые удержания на мероприятии 2 ----------
+GROUP_RATE ?= 60
+GROUP_DURATION ?= 60s
+GROUP_PREALLOCATED_VUS ?= 96
+GROUP_MAX_VUS ?= 192
+GROUP_ALLOW_PSP_DECLINES ?= 0
+group-holds:
+	$(MAKE) pg-reset
+	@mkdir -p $(RESULTS)
+	$(COMPOSE) --profile load run --rm --no-deps -e EVENT_ID=$(CHECKOUT_EVENT) -e EVENT_NO=2 \
+		-e GROUP_RATE="$(GROUP_RATE)" -e GROUP_DURATION="$(GROUP_DURATION)" \
+		-e GROUP_PREALLOCATED_VUS="$(GROUP_PREALLOCATED_VUS)" -e GROUP_MAX_VUS="$(GROUP_MAX_VUS)" \
+		-e GROUP_ALLOW_PSP_DECLINES="$(GROUP_ALLOW_PSP_DECLINES)" \
+		k6 run $(K6_OUT) --summary-export=/results/group-holds-$(STEP).json /scripts/group-holds.js
+
+group-holds-fixture:
+	$(PSQL) -v ON_ERROR_STOP=1 -f - < seed/hw1-group-holds.sql
 
 pay-demo:
 	@BASE_URL=$(HOST_URL) tools/demo/pay-demo.sh

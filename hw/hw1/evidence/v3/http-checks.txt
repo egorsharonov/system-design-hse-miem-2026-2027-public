@@ -1,0 +1,11 @@
+missing admission: HTTP 401 admission_required
+another user admission: HTTP 401 admission_required
+expired admission: HTTP 401 admission_required
+foreign venue sector: HTTP 404 not_found
+standing sector: HTTP 422 validation
+invalid UTF-8 header: HTTP 422 validation
+create/replay: HTTP 201 and 200, byte-identical result
+changed count with same key: HTTP 409 idempotency_conflict
+limit with a different key: HTTP 422 hold_limit
+single-hold release: HTTP 204 for all four members
+same-user 24 simultaneous single holds: {422: 20, 201: 4}

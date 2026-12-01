@@ -6,14 +6,15 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
-	"time"
-
+	"slices"
 	"sync"
+	"time"
 
 	"github.com/google/uuid"
 	"golang.org/x/sync/singleflight"
@@ -124,6 +125,35 @@ func (s *Service) GetSeat(ctx context.Context, seatID int64) (api.Seat, error) {
 		return api.Seat{}, err
 	}
 	return seat.ToAPI(), nil
+}
+
+// GroupSeats возвращает геометрию сектора своей площадки в порядке рядов и мест.
+func (s *Service) GroupSeats(ctx context.Context, venueID, sectorID uuid.UUID) ([]api.SeatPosition, error) {
+	sector, err := s.repo.GetSector(ctx, sectorID)
+	if err != nil {
+		return nil, err
+	}
+	if sector.VenueID != venueID {
+		return nil, api.ErrSectorNotFound
+	}
+	if sector.Kind != api.SectorSeated {
+		return nil, fmt.Errorf("%w: для группы нужен нумерованный сектор", api.ErrValidation)
+	}
+	seats, err := s.sectorSeats(ctx, sectorID)
+	if err != nil {
+		return nil, err
+	}
+	positions := make([]api.SeatPosition, len(seats))
+	for i, seat := range seats {
+		positions[i] = api.SeatPosition{ID: seat.ID, RowNo: seat.RowNo, SeatNo: seat.SeatNo}
+	}
+	slices.SortFunc(positions, func(a, b api.SeatPosition) int {
+		if row := cmp.Compare(a.RowNo, b.RowNo); row != 0 {
+			return row
+		}
+		return cmp.Compare(a.SeatNo, b.SeatNo)
+	})
+	return positions, nil
 }
 
 // SeatMap — сводка по секторам из проекции (один GROUP BY вместо 40 000 строк).

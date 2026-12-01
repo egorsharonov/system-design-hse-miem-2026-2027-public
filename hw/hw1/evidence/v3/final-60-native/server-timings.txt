@@ -1,0 +1,2 @@
+group_hold samples=3601 p50_ms=8.118 p95_ms=10.994 p99_ms=13.981 max_ms=38.928
+pay samples=720 p50_ms=340.632 p95_ms=349.005 p99_ms=360.248 max_ms=376.702

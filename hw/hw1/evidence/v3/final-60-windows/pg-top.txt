@@ -1,0 +1,13 @@
+ calls | total_ms | mean_ms |  rows   | hit_pct |                                                query
+-------+----------+---------+---------+---------+------------------------------------------------------------------------------------------------------
+ 17280 |  49880.5 |    2.89 |   17280 |   100.0 | /* catalog.bump_sector_version */ INSERT INTO catalog_sector_version (event_id, sector_id, version,
+  3575 |    891.4 |    0.25 |   14300 |   100.0 | /* booking.insert_group_holds */ INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_
+ 17280 |    728.1 |    0.04 |   17280 |   100.0 | /* catalog.projection_upsert */ INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state,
+  3600 |    383.0 |    0.11 | 1484184 |   100.0 | /* booking.group_taken_range */ SELECT seat_id FROM holds WHERE event_id = $1 AND status IN ($4, $5)
+ 17282 |    301.8 |    0.02 |   17282 |   100.0 | /* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1
+  2880 |    199.7 |    0.07 |    2880 |   100.0 | /* booking.insert_order_item */ INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)
+  2880 |    180.7 |    0.06 |    2880 |   100.0 | /* booking.update_hold */ UPDATE holds SET status = $2, expires_at = $3 WHERE id = $1
+  7200 |    147.4 |    0.02 |    7200 |         | /* booking.lock_user */ SELECT pg_advisory_xact_lock(hashtextextended($1::text || $3 || $2::text, $4
+  2880 |    129.8 |    0.05 |    2880 |   100.0 | /* ticketing.insert */ INSERT INTO tickets (id, order_id, event_id, seat_id, code, issued_at) VALUES
+  3600 |    125.3 |    0.03 |    3600 |   100.0 | /* queue.insert_admission */ INSERT INTO admissions (token, event_id, user_id, issued_at, expires_at
+(10 rows)
