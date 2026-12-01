@@ -99,6 +99,23 @@ type Hold struct {
 	CreatedAt time.Time  `json:"created_at"`
 }
 
+// GroupHold — исходный состав группы. Состояние отдельных hold читается по их ID.
+type GroupHold struct {
+	ID        uuid.UUID       `json:"id"`
+	EventID   uuid.UUID       `json:"event_id"`
+	SectorID  uuid.UUID       `json:"sector_id"`
+	UserID    uuid.UUID       `json:"user_id"`
+	Row       int             `json:"row"`
+	FirstSeat int             `json:"first_seat"`
+	ExpiresAt time.Time       `json:"expires_at"`
+	Seats     []GroupHoldSeat `json:"seats"`
+}
+
+type GroupHoldSeat struct {
+	HoldID uuid.UUID `json:"hold_id"`
+	SeatID int64     `json:"seat_id"`
+}
+
 // Order — заказ.
 type Order struct {
 	ID             uuid.UUID   `json:"id"`
@@ -122,6 +139,16 @@ type CreateHoldInput struct {
 	AdmissionToken string
 }
 
+// CreateGroupHoldInput — POST /v1/holds/group.
+type CreateGroupHoldInput struct {
+	EventID        uuid.UUID
+	SectorID       uuid.UUID
+	UserID         uuid.UUID
+	Count          int
+	AdmissionToken string
+	IdempotencyKey string
+}
+
 // CreateOrderInput — POST /v1/orders.
 type CreateOrderInput struct {
 	HoldIDs        []uuid.UUID
@@ -138,6 +165,7 @@ type PayOrderInput struct {
 // Ошибки модуля.
 var (
 	ErrSeatHeld            = errors.New("booking: место уже удержано")
+	ErrNoAdjacentSeats     = errors.New("booking: нет подходящего отрезка свободных мест")
 	ErrSeatSold            = errors.New("booking: место уже продано")
 	ErrSeatNotInEvent      = errors.New("booking: место не относится к площадке мероприятия")
 	ErrSalesClosed         = errors.New("booking: продажи не открыты")
@@ -204,6 +232,7 @@ type Service interface {
 	SeatStateReader
 	SoldCounter
 	CreateHold(ctx context.Context, in CreateHoldInput) (Hold, error)
+	CreateGroupHold(ctx context.Context, in CreateGroupHoldInput) (GroupHold, bool, error)
 	ReleaseHold(ctx context.Context, holdID uuid.UUID) error
 	GetHold(ctx context.Context, holdID uuid.UUID) (Hold, error)
 	CreateOrder(ctx context.Context, in CreateOrderInput) (Order, bool, error) // bool: true — заказ создан, false — повтор

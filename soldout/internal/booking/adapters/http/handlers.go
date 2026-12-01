@@ -23,11 +23,41 @@ func New(svc api.Service) *Handler { return &Handler{svc: svc} }
 // Mount регистрирует маршруты.
 func (h *Handler) Mount(r chi.Router) {
 	r.Post("/v1/holds", h.createHold)
+	r.Post("/v1/holds/group", h.createGroupHold)
 	r.Get("/v1/holds/{id}", h.getHold)
 	r.Delete("/v1/holds/{id}", h.releaseHold)
 	r.Post("/v1/orders", h.createOrder)
 	r.Get("/v1/orders/{id}", h.getOrder)
 	r.Post("/v1/orders/{id}/pay", h.payOrder)
+}
+
+type groupHoldRequest struct {
+	EventID  uuid.UUID `json:"event_id"`
+	SectorID uuid.UUID `json:"sector_id"`
+	UserID   uuid.UUID `json:"user_id"`
+	Count    int       `json:"count"`
+}
+
+func (h *Handler) createGroupHold(w http.ResponseWriter, r *http.Request) {
+	var in groupHoldRequest
+	if err := httpx.Decode(r, &in); err != nil {
+		httpx.WriteError(w, r, err)
+		return
+	}
+	otel.SetUser(r.Context(), in.UserID.String())
+	group, created, err := h.svc.CreateGroupHold(r.Context(), api.CreateGroupHoldInput{
+		EventID: in.EventID, SectorID: in.SectorID, UserID: in.UserID, Count: in.Count,
+		AdmissionToken: r.Header.Get("X-Admission-Token"), IdempotencyKey: r.Header.Get("Idempotency-Key"),
+	})
+	if err != nil {
+		httpx.WriteError(w, r, mapErr(err))
+		return
+	}
+	status := http.StatusCreated
+	if !created {
+		status = http.StatusOK
+	}
+	httpx.JSON(w, status, group)
 }
 
 type holdRequest struct {
@@ -141,6 +171,8 @@ func parseID(w http.ResponseWriter, r *http.Request) (uuid.UUID, bool) {
 
 func mapErr(err error) error {
 	switch {
+	case errors.Is(err, api.ErrNoAdjacentSeats):
+		return httpx.Wrap(http.StatusConflict, "no_adjacent_seats", err)
 	case errors.Is(err, api.ErrSeatHeld):
 		return httpx.Wrap(http.StatusConflict, "seat_held", err)
 	case errors.Is(err, api.ErrSeatSold):
@@ -155,7 +187,7 @@ func mapErr(err error) error {
 		return httpx.Wrap(http.StatusUnauthorized, "admission_required", err)
 	case errors.Is(err, api.ErrHoldNotFound), errors.Is(err, api.ErrOrderNotFound):
 		return httpx.Wrap(http.StatusNotFound, "not_found", err)
-	case errors.Is(err, catalogapi.ErrEventNotFound), errors.Is(err, catalogapi.ErrSeatNotFound):
+	case errors.Is(err, catalogapi.ErrEventNotFound), errors.Is(err, catalogapi.ErrSeatNotFound), errors.Is(err, catalogapi.ErrSectorNotFound):
 		return httpx.Wrap(http.StatusNotFound, "not_found", err)
 	case errors.Is(err, api.ErrHoldNotActive), errors.Is(err, api.ErrHoldExpired), errors.Is(err, api.ErrHoldAlreadyOrdered):
 		return httpx.Wrap(http.StatusConflict, "hold_state", err)
@@ -167,7 +199,7 @@ func mapErr(err error) error {
 		return httpx.Wrap(http.StatusPaymentRequired, "payment_failed", err)
 	case errors.Is(err, api.ErrIdempotencyConflict):
 		return httpx.Wrap(http.StatusConflict, "idempotency_conflict", err)
-	case errors.Is(err, api.ErrHoldsMismatch), errors.Is(err, api.ErrValidation):
+	case errors.Is(err, api.ErrHoldsMismatch), errors.Is(err, api.ErrValidation), errors.Is(err, catalogapi.ErrValidation):
 		return httpx.Wrap(http.StatusUnprocessableEntity, "validation", err)
 	}
 	return err
