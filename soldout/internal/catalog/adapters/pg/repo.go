@@ -219,7 +219,7 @@ func (r *Repo) SectorStates(ctx context.Context, eventID, sectorID uuid.UUID) ([
 func (r *Repo) ApplySeatState(ctx context.Context, eventID uuid.UUID, seatID int64, state api.SeatStatus) (uuid.UUID, int64, error) {
 	var sectorID uuid.UUID
 	var version int64
-	err := db.WithTx(ctx, r.pool, func(tx pgx.Tx) error {
+	write := func(tx pgx.Tx) error {
 		if err := tx.QueryRow(ctx, "/* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1", seatID).Scan(&sectorID); err != nil {
 			if errors.Is(err, pgx.ErrNoRows) {
 				return api.ErrSeatNotFound
@@ -247,7 +247,8 @@ func (r *Repo) ApplySeatState(ctx context.Context, eventID uuid.UUID, seatID int
 			return fmt.Errorf("catalog/pg: projection upsert: %w", err)
 		}
 		return nil
-	})
+	}
+	err := retryProjectionWrite(ctx, func() error { return db.WithTx(ctx, r.pool, write) })
 	return sectorID, version, err
 }
 
